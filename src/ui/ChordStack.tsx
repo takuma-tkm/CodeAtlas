@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowUp, ListPlus, Play, Trash2, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, Play, Trash2, X } from 'lucide-react'
 import { getPianoNoteName } from '../music/chord-detection'
 import { NOTE_LENGTHS, type NoteLength } from '../music/note-lengths'
 
@@ -12,8 +12,6 @@ export type StackedChord = {
 
 type ChordStackProps = {
   items: StackedChord[]
-  canAdd: boolean
-  onAdd: () => void
   onClear: () => void
   onLoad: (notes: number[]) => void
   onRemove: (id: number) => void
@@ -23,14 +21,13 @@ type ChordStackProps = {
   onReorder: (fromId: number, toId: number) => void
 }
 
-export default function ChordStack({ items, canAdd, onAdd, onClear, onLoad, onRemove, onPlay, playing, onLengthChange, onReorder }: ChordStackProps) {
+export default function ChordStack({ items, onClear, onLoad, onRemove, onPlay, playing, onLengthChange, onReorder }: ChordStackProps) {
   const [draggedId, setDraggedId] = useState<number | null>(null)
 
   return (
-    <section className="stack-panel" aria-labelledby="stack-heading">
+    <section className="stack-panel" role="tabpanel" aria-labelledby="stack-heading">
       <div className="stack-header">
         <div className="stack-heading-copy">
-          <span className="field-label">CHORD STACK</span>
           <h2 id="stack-heading">コードスタック</h2>
         </div>
         <div className="stack-actions">
@@ -38,13 +35,9 @@ export default function ChordStack({ items, canAdd, onAdd, onClear, onLoad, onRe
             {playing ? <span className="pause-icon" aria-hidden="true" /> : <Play aria-hidden="true" data-icon="inline-start" />}
             {playing ? '再生を停止' : 'スタックを再生'}
           </button>
-          <button className="stack-add-button" type="button" onClick={onAdd} disabled={!canAdd}>
-            <ListPlus aria-hidden="true" data-icon="inline-start" />
-            構成音を追加
-          </button>
           <button className="stack-clear-button" type="button" onClick={onClear} disabled={items.length === 0}>
             <Trash2 aria-hidden="true" data-icon="inline-start" />
-            すべて消去
+            すべてクリア
           </button>
         </div>
       </div>

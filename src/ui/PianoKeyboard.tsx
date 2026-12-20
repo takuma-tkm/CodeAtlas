@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
+import { getPianoNoteName } from '../music/chord-detection'
 
-const PITCHES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
 const WHITE_PITCHES = new Set([0, 2, 4, 5, 7, 9, 11])
 const FIRST_MIDI = 60
 const LAST_MIDI = 84
@@ -8,10 +8,6 @@ const LAST_MIDI = 84
 type PianoKeyboardProps = {
   selectedNotes: number[]
   onToggleNote: (midi: number) => void
-}
-
-function noteName(midi: number) {
-  return `${PITCHES[midi % 12]}${Math.floor(midi / 12) - 1}`
 }
 
 export default function PianoKeyboard({ selectedNotes, onToggleNote }: PianoKeyboardProps) {
@@ -22,7 +18,7 @@ export default function PianoKeyboard({ selectedNotes, onToggleNote }: PianoKeyb
     const pitchClass = midi % 12
     const isWhite = WHITE_PITCHES.has(pitchClass)
     if (isWhite) whiteIndex += 1
-    return { midi, name: noteName(midi), isWhite, whiteIndex }
+    return { midi, name: getPianoNoteName(midi), isWhite, whiteIndex }
   })
 
   return (
