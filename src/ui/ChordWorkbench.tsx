@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AudioLines, ListPlus, RotateCcw, Volume2 } from 'lucide-react'
 import { playChord, type ChordPlayback } from '../audio/playChord'
 import { detectChord, getPianoNoteName } from '../music/chord-detection'
-import { getTags } from '../music/tags'
+import { getTags, getTagTone } from '../music/tags'
 import { NOTE_LENGTHS, type NoteLength } from '../music/note-lengths'
 import ChordStack, { type StackedChord } from './ChordStack'
 import PianoKeyboard from './PianoKeyboard'
@@ -129,6 +129,7 @@ export default function ChordWorkbench() {
           <span className="brand-mark"><AudioLines size={20} strokeWidth={1.8} /></span>
           <span>CHORD <b>ATLAS</b></span>
         </a>
+        <span className="version-badge" aria-label="バージョン 0.1">v0.1</span>
       </header>
 
       <div className="workbench" id="top">
@@ -167,7 +168,7 @@ export default function ChordWorkbench() {
                     </div>
                     {tags.length > 0 && (
                       <div className="tag-list keyboard-tags">
-                        {tags.map((tag) => <span className="mood-tag" key={tag}>{tag}</span>)}
+                        {tags.map((tag) => <span className={`mood-tag mood-tag--${getTagTone(tag)}`} key={tag}>{tag}</span>)}
                       </div>
                     )}
                   </>

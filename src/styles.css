@@ -26,6 +26,7 @@ button:disabled { cursor: not-allowed; opacity: .48; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .11em; }
 .brand b { color: var(--brand); font-weight: 500; }
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--muted) 64%, transparent); border-radius: 10px; color: var(--brand); }
+.version-badge { padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--muted) 56%, transparent); border-radius: 999px; background: var(--surface); color: color-mix(in srgb, var(--ink) 64%, var(--surface)); font: 11px var(--mono); letter-spacing: .04em; }
 .top-note { display: flex; align-items: center; gap: 8px; color: color-mix(in srgb, var(--ink) 58%, var(--surface)); font-size: 12px; }
 .status-dot, .live-indicator > span { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); display: inline-block; }
 .workbench { max-width: 1120px; padding: 0 30px; margin: auto; }
@@ -97,6 +98,10 @@ button:disabled { cursor: not-allowed; opacity: .48; }
 .tag-title span:last-child { font-size: 9px; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
 .mood-tag { padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 999px; color: color-mix(in srgb, var(--ink) 72%, var(--surface)); font-size: 11px; }
+.mood-tag--warm { background: #f6efe2; border-color: #e4d4b4; color: #6c5326; }
+.mood-tag--cool { background: #e6f0ed; border-color: #c5dad4; color: #2b5a51; }
+.mood-tag--indigo { background: #eaeef5; border-color: #ccd5e3; color: #3c4b66; }
+.mood-tag--rose { background: #f4e9e8; border-color: #e1cac7; color: #6f423e; }
 .no-tags { margin: 8px 0 0; color: color-mix(in srgb, var(--ink) 55%, var(--surface)); font-size: 11px; }
 .result-side { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-left: 24px; border-left: 1px solid color-mix(in srgb, var(--muted) 42%, transparent); }
 .tones-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }

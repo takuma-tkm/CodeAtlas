@@ -43,6 +43,62 @@ export const CHORD_TAGS: Record<string, string[]> = {
   Power: ['力強い', 'シンプル'],
 }
 
+export type TagTone = 'warm' | 'cool' | 'indigo' | 'rose'
+
+const TAG_TONES: Record<string, TagTone> = {
+  // 明るい・華やか・ポジティブ
+  明るい: 'warm',
+  華やか: 'warm',
+  爽やか: 'warm',
+  力強い: 'warm',
+  グルーヴ: 'warm',
+  煌びやか: 'warm',
+  豊かな: 'warm',
+  刺激的: 'warm',
+  // 透明感・開放感・穏やか・洗練
+  透明感: 'cool',
+  澄んだ: 'cool',
+  開放的: 'cool',
+  広がり: 'cool',
+  浮遊感: 'cool',
+  幻想的: 'cool',
+  洗練: 'cool',
+  都会的: 'cool',
+  モダン: 'cool',
+  シンプル: 'cool',
+  安定感: 'cool',
+  軽やか: 'cool',
+  穏やか: 'cool',
+  柔らかい: 'cool',
+  やわらかさ: 'cool',
+  おしゃれ: 'cool',
+  大人っぽい: 'cool',
+  // 哀愁・内省・余韻・ブルージー
+  落ち着いた: 'indigo',
+  哀愁: 'indigo',
+  内省的: 'indigo',
+  切なさ: 'indigo',
+  繊細: 'indigo',
+  余韻: 'indigo',
+  独特な余韻: 'indigo',
+  神秘的: 'indigo',
+  不思議: 'indigo',
+  曖昧: 'indigo',
+  異国情緒: 'indigo',
+  ジャジー: 'indigo',
+  ブルージー: 'indigo',
+  // 緊張感・不安定・ドラマチック・解決感
+  緊張感: 'rose',
+  不安定: 'rose',
+  劇的: 'rose',
+  ドラマチック: 'rose',
+  解決感: 'rose',
+}
+
 export function getTags(type: string | undefined): string[] {
   return type ? CHORD_TAGS[type] ?? [] : []
+}
+
+export function getTagTone(tag: string): TagTone {
+  return TAG_TONES[tag] ?? 'cool'
 }
