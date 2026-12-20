@@ -25,3 +25,7 @@ export function calculateRoot(key: KeyName, scaleName: ScaleName, degree: number
 export function spellPitch(rootPitchClass: number, semitones: number): string {
   return NOTE_NAMES[(rootPitchClass + semitones) % 12]
 }
+
+export function getDegreeLabel(degree: number): string {
+  return DEGREES[degree - 1] ?? DEGREES[0]
+}
